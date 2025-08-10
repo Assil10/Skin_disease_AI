@@ -1,0 +1,21 @@
+﻿# Core ML
+torch
+torchvision
+
+# Data & preprocessing
+numpy
+pillow
+albumentations>=1.4.3
+opencv-python
+scikit-learn
+pyyaml
+pandas
+
+# API
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+
+# Utils
+tqdm

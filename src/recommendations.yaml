@@ -1,0 +1,93 @@
+﻿# Non-diagnostic, ingredient-focused suggestions for 10+ skin conditions
+# Adjust to your market and regulatory needs.
+
+acne:
+  summary: "Support gentle sebum control, reduce inflammation, avoid pore-clogging."
+  routine: |
+    AM: Cleanser (salicylic acid 0.5-2%), Niacinamide serum (4-10%), Oil-free moisturizer, Broad-spectrum SPF 50.
+    PM: Gentle cleanser, Adapalene 0.1% or Benzoyl Peroxide 2.5%, Non-comedogenic moisturizer.
+  key_ingredients: "Salicylic acid, Niacinamide, Benzoyl Peroxide, Adapalene (retinoid), Azelaic acid"
+
+dryness:
+  summary: "Rebuild moisture barrier and prevent water loss."
+  routine: |
+    AM: Gentle creamy cleanser, Hyaluronic acid serum, Rich moisturizer with ceramides, SPF.
+    PM: Gentle cleanser, Occlusive moisturizer or facial oil, Consider humidifier.
+  key_ingredients: "Hyaluronic acid, Ceramides, Glycerin, Squalane, Shea butter, Petrolatum"
+
+hyperpigmentation:
+  summary: "Brighten and even tone; strict daily sunscreen."
+  routine: |
+    AM: Vitamin C serum, Moisturizer, SPF 50.
+    PM: Gentle cleanser, Azelaic acid 10% or Retinoid (as tolerated), Moisturizer.
+  key_ingredients: "Vitamin C, Azelaic acid, Niacinamide, Retinoids, Arbutin, Kojic acid"
+
+wrinkles_fine_lines:
+  summary: "Stimulate collagen, protect from further damage."
+  routine: |
+    AM: Gentle cleanser, Vitamin C serum, Peptide serum, Moisturizer, SPF 50.
+    PM: Gentle cleanser, Retinoid (start low), Peptide moisturizer, Eye cream.
+  key_ingredients: "Retinoids, Vitamin C, Peptides, Hyaluronic acid, Niacinamide, CoQ10"
+
+oily_skin:
+  summary: "Balance sebum production without over-drying."
+  routine: |
+    AM: Gel cleanser, Niacinamide serum, Oil-free moisturizer, Mattifying SPF.
+    PM: Gentle cleanser, Clay mask (1-2x/week), Lightweight moisturizer.
+  key_ingredients: "Niacinamide, Salicylic acid, Zinc PCA, Tea tree oil, Kaolin clay"
+
+rosacea:
+  summary: "Soothe redness, avoid triggers, strengthen barrier."
+  routine: |
+    AM: Gentle cleanser, Azelaic acid 10%, Lightweight moisturizer, Mineral SPF.
+    PM: Gentle cleanser, Niacinamide 5%, Barrier cream.
+  key_ingredients: "Azelaic acid, Niacinamide, Allantoin, Panthenol, Centella asiatica"
+
+sun_damage:
+  summary: "Repair damage and prevent further UV harm."
+  routine: |
+    AM: Gentle cleanser, Antioxidant serum, Repair moisturizer, SPF 50+.
+    PM: Gentle cleanser, Retinoid (as tolerated), Repair cream, Vitamin E.
+  key_ingredients: "Retinoids, Vitamin C, Vitamin E, Peptides, Niacinamide, CoQ10"
+
+eczema:
+  summary: "Rebuild skin barrier and reduce itch/inflammation."
+  routine: |
+    AM: Fragrance-free creamy cleanser, Rich ceramide moisturizer, Mineral SPF.
+    PM: Gentle cleanser, Thick occlusive moisturizer. Avoid hot water and harsh actives.
+  key_ingredients: "Ceramides, Cholesterol, Free fatty acids, Colloidal oatmeal, Glycerin"
+
+psoriasis:
+  summary: "Reduce plaques and scaling; follow medical guidance."
+  routine: |
+    AM/PM: Emollient moisturizers; keratolytics as indicated. Seek medical care for persistent plaques.
+  key_ingredients: "Urea 10-20%, Salicylic acid, Coal tar (as indicated), Vitamin D analogues"
+
+dark_circles_puffiness:
+  summary: "Target under-eye concerns with gentle, targeted care."
+  routine: |
+    AM: Gentle cleanser, Caffeine serum under eyes, Moisturizer, SPF.
+    PM: Gentle cleanser, Retinol eye cream (low concentration), Eye cream with peptides.
+  key_ingredients: "Caffeine, Vitamin K, Retinoids, Peptides, Hyaluronic acid, Niacinamide"
+
+# Additional common conditions
+seborrheic_dermatitis:
+  summary: "Balance yeast activity and reduce scaling."
+  routine: |
+    AM: Gentle cleanser, Light moisturizer, SPF.
+    PM: Cleanser with zinc pyrithione or ketoconazole (as indicated), Moisturizer.
+  key_ingredients: "Zinc pyrithione, Ketoconazole, Selenium sulfide, Salicylic acid"
+
+melasma:
+  summary: "Photoprotection first; gentle brightening."
+  routine: |
+    AM: Broad-spectrum SPF 50+, Iron-oxide tinted sunscreen, Niacinamide.
+    PM: Gentle cleanser, Azelaic acid or Retinoid (as tolerated), Moisturizer.
+  key_ingredients: "Niacinamide, Azelaic acid, Retinoids, Tranexamic acid"
+
+normal:
+  summary: "Maintain healthy barrier and consistent sunscreen."
+  routine: |
+    AM: Gentle cleanser, Lightweight moisturizer, SPF 50.
+    PM: Gentle cleanser, Moisturizer.
+  key_ingredients: "Glycerin, Hyaluronic acid, Ceramides"

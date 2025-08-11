@@ -70,12 +70,17 @@ def load_recommendations(path: str) -> Dict[str, Dict[str, str]]:
     return data
 
 
-def attach_enrichment(result: Dict, static_recs: Dict[str, Dict[str, str]], products_by_type: Dict[str, List[Dict[str, str]]]):
+def attach_enrichment(
+    result: Dict,
+    static_recs: Dict[str, Dict[str, str]],
+    products_by_type: Dict[str, List[Dict[str, str]]],
+    products_per_label: int,
+):
     label = result["label"]
     payload = {}
     if label in static_recs:
         payload["guidance"] = static_recs[label]
-    products = get_products_for_condition(products_by_type, label, max_items=3)
+    products = get_products_for_condition(products_by_type, label, max_items=products_per_label)
     if products:
         payload["products"] = products
     if payload:
@@ -91,6 +96,8 @@ def main():
     ap.add_argument("--recommendations", default=os.path.join("src", "recommendations.yaml"))
     ap.add_argument("--products_csv", default="")
     ap.add_argument("--topk", type=int, default=3)
+    ap.add_argument("--products_per_label", type=int, default=1)
+    ap.add_argument("--pretty", action="store_true", help="Print human-friendly output")
     args = ap.parse_args()
 
     labels = load_labels(args.labels)
@@ -101,9 +108,33 @@ def main():
 
     static_recs = load_recommendations(args.recommendations)
     products_by_type = load_products_csv(args.products_csv) if args.products_csv else {}
-    results = [attach_enrichment(r, static_recs, products_by_type) for r in results]
+    results = [
+        attach_enrichment(r, static_recs, products_by_type, products_per_label=args.products_per_label)
+        for r in results
+    ]
 
-    print(json.dumps({"predictions": results}, indent=2))
+    if args.pretty:
+        # Pretty, human-readable output
+        lines: List[str] = []
+        for r in results:
+            label_pretty = r["label"].replace("_", " ").title()
+            conf_pct = f"{r['confidence']*100:.1f}%"
+            lines.append(f"- {label_pretty} ({conf_pct})")
+            rec = r.get("recommendation") or {}
+            guidance = rec.get("guidance") or {}
+            summary = guidance.get("summary")
+            if summary:
+                lines.append(f"  summary: {summary}")
+            products = rec.get("products") or []
+            if products:
+                p = products[0]
+                pname = p.get("product_name", "-")
+                price = p.get("price", "-")
+                lines.append(f"  product: {pname} | price: {price}")
+        print("\n".join(lines))
+    else:
+        # JSON output with unicode preserved (e.g., £)
+        print(json.dumps({"predictions": results}, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
